@@ -13,7 +13,7 @@ This project contains an Azure Durable Function that triggers when a file is upl
 2.  **Azure Storage Account** (Trigger & State storage)
 3.  **Microsoft Entra ID (Azure AD) App Registration**:
     *   **Permissions**: `Sites.ReadWrite.All` (Application Permission).
-        *   *Note*: Since the app performs Site Searches and Drive enumerations, `Sites.ReadWrite.All` is recommended. `Files.ReadWrite.All` may be insufficient for site lookup.
+        *   *Note*: Since the app performs Site Searches and Drive enumerations, `Sites.ReadWrite.All` is required.
     *   **Consent**: Required. You must click **"Grant admin consent"** in the API Permissions blade of the App Registration.
     *   **Secrets**: Application (Client) ID and Client Secret.
 4.  **Target SharePoint Document Library**:
@@ -79,7 +79,7 @@ You can use either a Connection String OR Managed Identity (if your local user h
 
 ## Logic Flow
 
-1.  **Blob Trigger**: Detects new file in `input-files` container. Uses Managed Identity if configured.
+1.  **Blob Trigger**: Detects new file in `video-input` container. Uses Managed Identity if configured.
 2.  **Orchestrator**: Coordinates the upload task.
 3.  **Activity**: 
     - Downloads file stream from Blob Storage.
